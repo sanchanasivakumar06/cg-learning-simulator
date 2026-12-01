@@ -1,0 +1,16 @@
+# Compiled object files and Code::Blocks IDE artifacts
+*.o
+obj/
+*.depend
+*.layout
+
+# Duplicate nested workspace / macOS archive metadata / temporary test scripts
+CG/
+__MACOSX/
+test_run.bat
+
+# Build binaries and duplicate DLLs in root/Debug (keep bin/ComputerGraphicsLab.exe or rebuild via build.bat)
+bin/Debug/*.exe
+bin/Debug/*.dll
+/freeglut.dll
+/libfreeglut.dll

@@ -28,17 +28,37 @@ typedef enum {
     OBJ_PYRAMID,
     OBJ_SPHERE,
     OBJ_HUMAN,
+    OBJ_CYLINDER,
     OBJ_COUNT
 } ObjectType;
 
 void meshFree(Mesh* mesh);
-void meshBuild(ObjectType type, Mesh* mesh);
+void meshBuild(ObjectType type, Mesh* mesh, bool coarse = false);
 
 void meshDrawWireframe(const Mesh* mesh, float r, float g, float b, int showVertices);
 void meshDrawSolid(const Mesh* mesh, float r, float g, float b);
+
+/* Exploded view: triangles pushed outward along centroid vector */
+void meshDrawExploded(const Mesh* mesh, double explodeDist,
+                      float solidR, float solidG, float solidB,
+                      float wireR, float wireG, float wireB);
+
+/* Draw face normals as short lines with arrows */
+void meshDrawNormals(const Mesh* mesh, double length, float r, float g, float b);
+
+/* Draw vertex labels v0, v1, ... in 3D */
+void meshDrawVertexLabels(const Mesh* mesh, float r, float g, float b, int maxVerticesToLabel = 80);
+
+/* Step-by-step mesh build-up drawing. Returns current active phase (1..4) */
+int meshDrawBuildStep(const Mesh* mesh, int step,
+                      int* outPhase, int* outSubStep, int* outSubTotal,
+                      char* outFaceText, int faceTextSize);
+
+/* Total animation steps for build-up mode */
+int meshBuildTotalSteps(const Mesh* mesh);
 
 void meshCopyTransformed(const Mesh* src, Mesh* dst, const double matrix[16]);
 
 const char* objectName(ObjectType type);
 
-#endif
+#endif /* OBJECTS_H */

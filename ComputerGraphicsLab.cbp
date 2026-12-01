@@ -16,8 +16,10 @@
 					<Add option="-Wall" />
 					<Add option="-fexceptions" />
 					<Add directory="." />
+					<Add directory="include" />
 				</Compiler>
 				<Linker>
+					<Add directory="lib" />
 					<Add library="freeglut" />
 					<Add library="opengl32" />
 					<Add library="glu32" />
@@ -35,8 +37,10 @@
 					<Add option="-Wall" />
 					<Add option="-fexceptions" />
 					<Add directory="." />
+					<Add directory="include" />
 				</Compiler>
 				<Linker>
+					<Add directory="lib" />
 					<Add library="freeglut" />
 					<Add library="opengl32" />
 					<Add library="glu32" />
@@ -47,10 +51,17 @@
 		</Build>
 		<Compiler>
 			<Add option="-Wall" />
+			<Add directory="." />
+			<Add directory="include" />
 		</Compiler>
+		<Linker>
+			<Add directory="lib" />
+		</Linker>
 		<Unit filename="main.cpp" />
 		<Unit filename="objects.cpp" />
 		<Unit filename="objects.h" />
+		<Unit filename="projections.cpp" />
+		<Unit filename="projections.h" />
 		<Unit filename="transformations.cpp" />
 		<Unit filename="transformations.h" />
 		<Extensions>
